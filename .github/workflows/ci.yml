@@ -142,7 +142,7 @@ jobs:
               echo "$out"; exit 0
             fi
             echo "$out" >&2
-            case "$out" in *"base branch policy prohibits the merge"*) ;; *) exit 1 ;; esac
+            grep -qi "base branch policy prohibits the merge" <<< "$out" || exit 1
             [ "$try" -lt 4 ] || break
             echo "The base branch policy refused the merge (try $try of 4); trying again in 20 seconds."
             sleep 20
